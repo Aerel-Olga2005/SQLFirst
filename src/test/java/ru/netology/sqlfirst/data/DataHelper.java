@@ -6,8 +6,10 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.Value;
 
+import java.util.Locale;
+
 public class DataHelper {
-    private static final Faker FAKER = new Faker(new locale("en"));
+    private static final Faker FAKER = new Faker(new Locale("en"));
 
     private DataHelper() {
     }

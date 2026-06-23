@@ -25,7 +25,7 @@ public class BankLoginTest {
 
     @BeforeEach
     void SetUp() {
-        loginPage = open("http:localhost//:9999", loginPage.class);
+        loginPage = open("http:localhost//:9999", LoginPage.class);
     }
 
     @Test
