@@ -25,11 +25,12 @@ public class BankLoginTest {
 
     @BeforeEach
     void SetUp() {
-        loginPage = open("http:localhost//:9999", LoginPage.class);
+        loginPage = open("http://localhost:9999", LoginPage.class);
     }
 
+
     @Test
-    @DisplayName("Sould successfully login to dashboard with exist login and password from sut test data")
+    @DisplayName("Should successfully login to dashboard with exist login and password from sut test data")
     void shouldSuccessfulLogin() {
         var verificationPage = loginPage.validLogin(authInfo);
         var verificationCode = SQLHelper.getVerificationCode();
@@ -45,7 +46,7 @@ public class BankLoginTest {
     }
 
     @Test
-    @DisplayName("Soulg get error notification if login with exist in base and activ user and random verification code")
+    @DisplayName("Should get error notification if login with exist in base and activ user and random verification code")
     void shouldGetErrorNotificationIfLoginWithExistUserAndRandomVerificationCode() {
         var verificationPage = loginPage.validLogin(authInfo);
         var verificationCode = DataHelper.generateRandomVerificationCode();
