@@ -5,7 +5,7 @@ import ru.netology.sqlfirst.data.DataHelper;
 import ru.netology.sqlfirst.data.SQLHelper;
 import ru.netology.sqlfirst.page.LoginPage;
 
-import static java.nio.channels.FileChannel.open;
+import static com.codeborne.selenide.Selenide.open;
 import static ru.netology.sqlfirst.data.SQLHelper.cleanAuthCodes;
 import static ru.netology.sqlfirst.data.SQLHelper.cleanDatabase;
 
@@ -51,6 +51,6 @@ public class BankLoginTest {
         var verificationPage = loginPage.validLogin(authInfo);
         var verificationCode = DataHelper.generateRandomVerificationCode();
         verificationPage.verify(verificationCode.getCode());
-        verificationPage.verifyErrorNotification("Ошибка! \nНеверно указан код! Попробуйте еще раз. ");
+        verificationPage.verifyErrorNotification("Ошибка! \nНеверно указан код! Попробуйте ещё раз.");
     }
 }
